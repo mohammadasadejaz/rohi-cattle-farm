@@ -22,14 +22,14 @@ function AnimalDetailsPage() {
   const animal = data?.animals.find((item) => item.id === animalId);
 
   if (isLoading) return <div className="grid min-h-screen place-items-center">Loading animal...</div>;
-  if (!animal) return <main className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="font-display text-3xl">Animal not found</h1><Link to="/animals/" className="mt-4 inline-block text-primary hover:underline">Browse listings</Link></div></main>;
+  if (!animal) return <main className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="font-display text-3xl">Animal not found</h1><Link to="/animals" className="mt-4 inline-block text-primary hover:underline">Browse listings</Link></div></main>;
 
   const photos = (animal.photos ?? []).map((photo) => mediaUrl(photo)).filter(Boolean) as string[];
   const sold = isSold(animal.availability);
   return (
     <main className="min-h-screen bg-secondary/30 py-10 md:py-16">
       <div className="section-shell">
-        <Link to="/animals/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:underline"><ArrowLeft className="h-4 w-4" /> All animals</Link>
+        <Link to="/animals" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:underline"><ArrowLeft className="h-4 w-4" /> All animals</Link>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="grid gap-3 sm:grid-cols-2">
             {photos.length ? photos.map((photo, index) => <AnimalPhoto key={photo} src={photo} alt={animal.title} sold={sold && index === 0} className="h-64 w-full rounded-lg border border-border sm:h-80" />) : <AnimalPhoto src={null} alt={animal.title} sold={sold} className="h-80 w-full rounded-lg" />}

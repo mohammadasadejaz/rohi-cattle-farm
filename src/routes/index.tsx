@@ -115,7 +115,12 @@ function Index() {
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          // Escape "<" so an admin-entered value cannot break out of this script tag.
+          __html: JSON.stringify(structuredData)
+            .split("<")
+            .join(String.fromCharCode(92) + "u003c"),
+        }}
       />
       <SiteHeader settings={settings} />
       <main>

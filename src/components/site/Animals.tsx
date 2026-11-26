@@ -45,7 +45,7 @@ export function Animals({
           <h2 className="mt-3 font-display text-4xl leading-[0.95] md:text-6xl">{settings.animals_title}</h2>
           <p className="mt-4 text-muted-foreground">{settings.animals_description}</p>
           <Button asChild variant="outline" className="mt-5">
-            <Link to="/animals/">Browse all animals</Link>
+            <Link to="/animals">Browse all animals</Link>
           </Button>
           {soldCount > 0 && (
             <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5">
